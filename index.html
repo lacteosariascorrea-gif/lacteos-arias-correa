@@ -212,15 +212,8 @@ h3 { font-size: 1.4rem; color: var(--navy); }
   transform-origin: center;
   transition: transform .1s linear;
 }
-.hero-video-wrap iframe {
-  position: absolute;
-  top: 50%; left: 50%;
-  width: 177.78vh; /* 16:9 */
-  height: 56.25vw;
-  min-width: 100%; min-height: 100%;
-  transform: translate(-50%, -50%);
-  pointer-events: none;
-  border: none;
+.hero-video-wrap video {
+  width: 100%; height: 100%; object-fit: cover;
 }
 .hero-overlay {
   position: absolute; inset: 0;
@@ -737,7 +730,9 @@ footer {
   </div>
 
   <div class="hero-video-wrap" id="heroVideoWrap">
-    <iframe src="https://www.youtube.com/embed/CD9NHfMbaeU?autoplay=1&mute=1&loop=1&playlist=CD9NHfMbaeU&controls=0&showinfo=0&rel=0&modestbranding=1&playsinline=1" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+    <video autoplay muted loop playsinline>
+      <source src="Arias mayo-v3.mp4" type="video/mp4">
+    </video>
   </div>
   <div class="hero-overlay"></div>
 
@@ -966,7 +961,10 @@ footer {
     <div class="nosotros-inner">
       <div class="nosotros-visual reveal reveal-left">
         <div class="nosotros-img-placeholder" style="padding:0;overflow:hidden;border-radius:var(--radius-md)">
-          <iframe src="https://www.youtube.com/embed/CD9NHfMbaeU?autoplay=1&mute=1&loop=1&playlist=CD9NHfMbaeU&controls=0&rel=0&modestbranding=1&playsinline=1" allow="autoplay; encrypted-media" allowfullscreen style="width:100%;height:100%;min-height:280px;border:none;display:block;border-radius:var(--radius-md)"></iframe>
+          <video autoplay loop style="width:100%;height:100%;object-fit:cover;display:block;border-radius:var(--radius-md)" playsinline>
+            <source src="video_nosotros.mp4" type="video/mp4">
+            <source src="Arias mayo-v3.mp4" type="video/mp4">
+          </video>
         </div>
         <div class="nosotros-badge">
           Fundados en 1974
