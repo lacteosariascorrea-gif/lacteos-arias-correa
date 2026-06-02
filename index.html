@@ -1,0 +1,1360 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lácteos Arias Correa — Lácteos que honran la tradición</title>
+<meta name="description" content="Lácteos artesanales 100% leche de vaca. Jocoque Untable y Panela Botanera Gourmet. Hechos en Nayarit desde 1974.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Forum&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ═══ RESET & TOKENS ═══ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --blue:       #5182AF;
+  --navy:       #2D3A5F;
+  --steel:      #5B708E;
+  --gray-light: #E2E2E2;
+  --white:      #FFFFFF;
+  --off-white:  #F7F9FC;
+  --text-dark:  #1A2340;
+  --text-mid:   #4A5A72;
+  --font-heading: 'Forum', Georgia, serif;
+  --font-body:    'Inter', system-ui, sans-serif;
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-pill: 9999px;
+  --shadow-sm: 0 2px 8px rgba(45,58,95,.12);
+  --shadow-md: 0 6px 24px rgba(45,58,95,.18);
+  --shadow-lg: 0 16px 48px rgba(45,58,95,.24);
+  --transition: .35s cubic-bezier(.4,0,.2,1);
+}
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-body);
+  color: var(--text-dark);
+  background: var(--white);
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+img { max-width: 100%; height: auto; display: block; }
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+
+/* ═══ UTILITIES ═══ */
+.container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
+.section-pad { padding: 6rem 0; }
+.section-pad-sm { padding: 4rem 0; }
+.text-center { text-align: center; }
+
+/* ─── Typography ─── */
+.label {
+  font-family: var(--font-body);
+  font-size: .7rem; font-weight: 600;
+  letter-spacing: .18em; text-transform: uppercase;
+  color: var(--steel);
+}
+h1, h2, h3 { font-family: var(--font-heading); line-height: 1.15; }
+h2 { font-size: clamp(2rem, 4vw, 3rem); color: var(--navy); }
+h3 { font-size: 1.4rem; color: var(--navy); }
+.italic-accent { font-style: italic; }
+
+/* ─── Gingham background ─── */
+.bg-gingham {
+  background-color: var(--white);
+  background-image:
+    repeating-linear-gradient(0deg, transparent, transparent 19px, rgba(81,130,175,.12) 19px, rgba(81,130,175,.12) 20px),
+    repeating-linear-gradient(90deg, transparent, transparent 19px, rgba(81,130,175,.12) 19px, rgba(81,130,175,.12) 20px);
+}
+
+/* ─── Logo circle crop ─── */
+/* SVG viewBox=610x505, circle starts at (102,38) with Ø373 */
+.logo-crop-wrap {
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+}
+.logo-crop-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ─── Milk drop SVG decoration ─── */
+.drop {
+  position: absolute;
+  opacity: .18;
+  animation: float 4s ease-in-out infinite;
+  pointer-events: none;
+  user-select: none;
+}
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50%      { transform: translateY(-12px); }
+}
+.drop:nth-child(2) { animation-delay: 1.2s; }
+.drop:nth-child(3) { animation-delay: 2.4s; }
+
+/* ═══ SCROLL ANIMATION BASE ═══ */
+.reveal {
+  opacity: 0;
+  transform: translateY(36px);
+  transition: opacity .7s var(--transition), transform .7s var(--transition);
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-delay-1 { transition-delay: .1s; }
+.reveal-delay-2 { transition-delay: .2s; }
+.reveal-delay-3 { transition-delay: .3s; }
+.reveal-delay-4 { transition-delay: .45s; }
+.reveal-left  { opacity: 0; transform: translateX(-40px); transition: opacity .7s var(--transition), transform .7s var(--transition); }
+.reveal-right { opacity: 0; transform: translateX(40px);  transition: opacity .7s var(--transition), transform .7s var(--transition); }
+.reveal-left.visible, .reveal-right.visible { opacity: 1; transform: translateX(0); }
+
+/* ═══ NAVBAR ═══ */
+.navbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 900;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.25rem 2rem;
+  transition: background var(--transition), padding var(--transition), box-shadow var(--transition);
+}
+.navbar.scrolled {
+  background: rgba(255,255,255,.96);
+  backdrop-filter: blur(10px);
+  padding: .75rem 2rem;
+  box-shadow: var(--shadow-sm);
+}
+.nav-logo { display: flex; align-items: center; gap: .75rem; }
+.nav-logo img { height: 44px; width: auto; transition: height var(--transition); }
+.navbar.scrolled .nav-logo img { height: 36px; }
+.nav-links {
+  display: flex; align-items: center; gap: 2rem;
+}
+.nav-links a {
+  font-size: .85rem; font-weight: 500; color: var(--white);
+  letter-spacing: .04em;
+  transition: color .2s;
+  position: relative;
+}
+.nav-links a::after {
+  content: ''; position: absolute; bottom: -3px; left: 0; right: 0;
+  height: 2px; background: var(--white);
+  transform: scaleX(0); transition: transform .25s;
+}
+.nav-links a:hover::after, .nav-links a.active::after { transform: scaleX(1); }
+.navbar.scrolled .nav-links a { color: var(--navy); }
+.navbar.scrolled .nav-links a::after { background: var(--blue); }
+.btn-nav {
+  display: inline-flex; align-items: center; gap: .4rem;
+  padding: .5rem 1.25rem; border-radius: var(--radius-pill);
+  border: 1.5px solid var(--white); color: var(--white);
+  font-size: .8rem; font-weight: 600; letter-spacing: .06em;
+  transition: all .2s;
+}
+.btn-nav:hover { background: var(--white); color: var(--navy); }
+.navbar.scrolled .btn-nav { border-color: var(--blue); color: var(--blue); }
+.navbar.scrolled .btn-nav:hover { background: var(--blue); color: var(--white); }
+
+/* Hamburger */
+.hamburger {
+  display: none; flex-direction: column; gap: 5px;
+  background: none; border: none; cursor: pointer; padding: .25rem;
+}
+.hamburger span {
+  display: block; width: 24px; height: 2px;
+  background: var(--white); border-radius: 2px;
+  transition: all .3s;
+}
+.navbar.scrolled .hamburger span { background: var(--navy); }
+.hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* Mobile menu */
+.mobile-menu {
+  display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+  background: var(--navy); z-index: 850;
+  flex-direction: column; align-items: center; justify-content: center; gap: 2.5rem;
+}
+.mobile-menu.open { display: flex; }
+.mobile-menu a {
+  font-family: var(--font-heading);
+  font-size: 2rem; color: var(--white);
+  transition: color .2s;
+}
+.mobile-menu a:hover { color: var(--gray-light); }
+.mobile-menu-close {
+  position: absolute; top: 1.5rem; right: 1.5rem;
+  background: none; border: none; color: var(--white);
+  font-size: 2rem; cursor: pointer; line-height: 1;
+}
+
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  .navbar { padding: 1rem 1.25rem; }
+}
+
+/* ═══ HERO ═══ */
+.hero {
+  position: relative; min-height: 100svh;
+  display: flex; align-items: center; justify-content: center;
+  text-align: center; overflow: hidden;
+}
+.hero-video-wrap {
+  position: absolute; inset: 0; z-index: 0;
+  transform-origin: center;
+  transition: transform .1s linear;
+}
+.hero-video-wrap iframe {
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 177.78vh; /* 16:9 */
+  height: 56.25vw;
+  min-width: 100%; min-height: 100%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  border: none;
+}
+.hero-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(160deg, rgba(45,58,95,.72) 0%, rgba(45,58,95,.55) 60%, rgba(45,58,95,.8) 100%);
+  z-index: 1;
+}
+.hero-content {
+  position: relative; z-index: 2;
+  padding: 2rem 1.5rem;
+  max-width: 760px;
+}
+.hero-logo {
+  width: 110px; height: 110px;
+  margin: 0 auto 2rem;
+  border-radius: 50%;
+  background: rgba(255,255,255,.15);
+  backdrop-filter: blur(4px);
+  border: 2px solid rgba(255,255,255,.4);
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+  opacity: 0; transform: scale(.7);
+  animation: logoIn .8s .2s cubic-bezier(.34,1.56,.64,1) forwards;
+}
+.hero-logo img { width: 90px; height: 90px; object-fit: contain; }
+@keyframes logoIn {
+  to { opacity: 1; transform: scale(1); }
+}
+.hero-eyebrow {
+  font-size: .7rem; letter-spacing: .25em; text-transform: uppercase;
+  color: rgba(255,255,255,.75); margin-bottom: 1rem;
+  opacity: 0; animation: wordUp .6s .6s ease forwards;
+}
+.hero-title {
+  font-family: var(--font-heading);
+  font-size: clamp(2.8rem, 7vw, 5.5rem);
+  color: var(--white); line-height: 1.05;
+  margin-bottom: 1.25rem;
+}
+.hero-title .word {
+  display: inline-block;
+  opacity: 0; transform: translateY(28px);
+  animation: wordUp .6s ease forwards;
+}
+.hero-title .word:nth-child(1) { animation-delay: .7s; }
+.hero-title .word:nth-child(2) { animation-delay: .85s; }
+.hero-title .word:nth-child(3) { animation-delay: 1s; }
+.hero-title .word:nth-child(4) { animation-delay: 1.15s; }
+.hero-title .word:nth-child(5) { animation-delay: 1.3s; }
+.hero-tagline {
+  font-size: clamp(.95rem, 2.5vw, 1.2rem);
+  color: rgba(255,255,255,.85);
+  margin-bottom: 2.5rem; font-weight: 300; letter-spacing: .04em;
+  opacity: 0; animation: wordUp .6s 1.5s ease forwards;
+}
+.hero-actions {
+  display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+  opacity: 0; animation: wordUp .6s 1.7s ease forwards;
+}
+@keyframes wordUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+.btn-primary {
+  display: inline-flex; align-items: center; gap: .5rem;
+  padding: .85rem 2.25rem; border-radius: var(--radius-pill);
+  background: var(--white); color: var(--navy);
+  font-weight: 700; font-size: .9rem; letter-spacing: .05em;
+  transition: all .25s; border: none; cursor: pointer;
+}
+.btn-primary:hover { background: var(--gray-light); transform: translateY(-2px); box-shadow: var(--shadow-md); }
+.btn-ghost-white {
+  display: inline-flex; align-items: center; gap: .5rem;
+  padding: .85rem 2.25rem; border-radius: var(--radius-pill);
+  background: transparent; color: var(--white);
+  font-weight: 600; font-size: .9rem; letter-spacing: .05em;
+  border: 1.5px solid rgba(255,255,255,.6);
+  transition: all .25s; cursor: pointer;
+}
+.btn-ghost-white:hover { background: rgba(255,255,255,.15); transform: translateY(-2px); }
+.hero-scroll-hint {
+  position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+  z-index: 2; display: flex; flex-direction: column; align-items: center; gap: .5rem;
+  opacity: 0; animation: wordUp .6s 2.1s ease forwards;
+}
+.hero-scroll-hint span {
+  font-size: .65rem; letter-spacing: .2em; text-transform: uppercase;
+  color: rgba(255,255,255,.6);
+}
+.scroll-arrow {
+  width: 24px; height: 24px;
+  border-right: 2px solid rgba(255,255,255,.5);
+  border-bottom: 2px solid rgba(255,255,255,.5);
+  transform: rotate(45deg);
+  animation: arrowBounce 1.5s ease-in-out infinite;
+}
+@keyframes arrowBounce {
+  0%,100% { transform: rotate(45deg) translateY(0); }
+  50%      { transform: rotate(45deg) translateY(5px); }
+}
+
+/* Drops in hero */
+.hero-drops { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.hero-drops .drop { fill: rgba(255,255,255,.25); }
+
+/* ═══ SECTION LABEL ═══ */
+.section-label {
+  font-size: .7rem; font-weight: 600; letter-spacing: .2em;
+  text-transform: uppercase; color: var(--blue);
+  margin-bottom: .75rem;
+}
+.section-title { margin-bottom: 1rem; }
+.section-sub { font-size: 1rem; color: var(--text-mid); max-width: 520px; margin: 0 auto 3rem; }
+
+/* ═══ VALOR ═══ */
+.valor { position: relative; }
+.valor-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 2rem; }
+.valor-card {
+  background: var(--white);
+  border-radius: var(--radius-md);
+  padding: 2.5rem 2rem;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid rgba(81,130,175,.15);
+  transition: transform .3s, box-shadow .3s;
+}
+.valor-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); }
+.valor-icon {
+  width: 72px; height: 72px; margin: 0 auto 1.5rem;
+  background: linear-gradient(135deg, #dde8f4, #c5d8ed);
+  border-radius: 50%; display: flex; align-items: center; justify-content: center;
+}
+.valor-icon svg { width: 36px; height: 36px; }
+.valor-card h3 { font-size: 1.2rem; color: var(--navy); margin-bottom: .5rem; }
+.valor-card p { font-size: .9rem; color: var(--text-mid); line-height: 1.6; }
+
+/* ═══ PRODUCTS ═══ */
+.products { background: var(--off-white); }
+.products-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2.5rem; }
+.product-card {
+  background: var(--white);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition), box-shadow var(--transition);
+  border: 1px solid rgba(81,130,175,.1);
+}
+.product-card:hover { transform: scale(1.03) translateY(-4px); box-shadow: var(--shadow-lg); }
+.product-image {
+  height: 280px; position: relative; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+}
+.product-image.jocoque {
+  background: linear-gradient(145deg, #dde8f4 0%, #c5d8ed 50%, #a8c6e0 100%);
+}
+.product-image.panela {
+  background: linear-gradient(145deg, #e8f0f7 0%, #d0e2f0 50%, #b5cfe4 100%);
+}
+.product-img-placeholder {
+  text-align: center; padding: 2rem;
+}
+.product-img-placeholder .product-bowl {
+  width: 140px; height: 100px; margin: 0 auto 1rem;
+  position: relative;
+}
+/* SVG bowl shapes inline */
+.product-tag {
+  position: absolute; top: 1rem; right: 1rem;
+  background: var(--white); color: var(--navy);
+  font-size: .65rem; font-weight: 700; letter-spacing: .12em;
+  padding: .35rem .85rem; border-radius: var(--radius-pill);
+  text-transform: uppercase;
+}
+.product-body { padding: 1.75rem; }
+.product-body h3 { font-size: 1.5rem; margin-bottom: .5rem; color: var(--navy); }
+.product-body p { font-size: .9rem; color: var(--text-mid); margin-bottom: 1.5rem; line-height: 1.6; }
+.btn-product {
+  display: inline-flex; align-items: center; gap: .4rem;
+  padding: .6rem 1.5rem; border-radius: var(--radius-pill);
+  border: 1.5px solid var(--blue); color: var(--blue);
+  font-size: .85rem; font-weight: 600; letter-spacing: .04em;
+  transition: all .2s;
+}
+.btn-product:hover { background: var(--blue); color: var(--white); }
+
+/* ═══ PROCESO ═══ */
+.proceso { background: var(--white); overflow: hidden; }
+.proceso-steps {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 0; position: relative; margin-top: 3rem;
+}
+.proceso-steps::before {
+  content: ''; position: absolute;
+  top: 40px; left: calc(12.5% + 20px); right: calc(12.5% + 20px);
+  height: 2px; background: var(--gray-light); z-index: 0;
+}
+.proceso-line {
+  position: absolute;
+  top: 40px; left: calc(12.5% + 20px); right: calc(12.5% + 20px);
+  height: 2px; background: var(--blue); z-index: 1;
+  transform-origin: left; transform: scaleX(0);
+  transition: transform 1.2s cubic-bezier(.4,0,.2,1);
+}
+.proceso-line.drawn { transform: scaleX(1); }
+.proceso-step {
+  text-align: center; padding: 0 1rem;
+  position: relative; z-index: 2;
+}
+.proceso-dot {
+  width: 48px; height: 48px; margin: 0 auto 1.25rem;
+  background: var(--gray-light); border-radius: 50%;
+  border: 3px solid var(--white); box-shadow: 0 0 0 2px var(--gray-light);
+  display: flex; align-items: center; justify-content: center;
+  transition: background .4s, box-shadow .4s;
+  font-size: 1.1rem;
+}
+.proceso-step.active .proceso-dot {
+  background: var(--blue);
+  box-shadow: 0 0 0 3px rgba(81,130,175,.3);
+}
+.proceso-step.active .proceso-dot svg { stroke: white; }
+.proceso-num {
+  font-size: .65rem; font-weight: 700; letter-spacing: .15em;
+  text-transform: uppercase; color: var(--blue); margin-bottom: .4rem;
+  opacity: 0; transform: translateY(10px);
+  transition: opacity .4s, transform .4s;
+}
+.proceso-step.active .proceso-num { opacity: 1; transform: translateY(0); }
+.proceso-step h4 {
+  font-family: var(--font-heading); font-size: 1rem;
+  color: var(--navy); margin-bottom: .4rem;
+  opacity: 0; transform: translateY(10px);
+  transition: opacity .4s .08s, transform .4s .08s;
+}
+.proceso-step.active h4 { opacity: 1; transform: translateY(0); }
+.proceso-step p {
+  font-size: .82rem; color: var(--text-mid); line-height: 1.5;
+  opacity: 0; transform: translateY(10px);
+  transition: opacity .4s .16s, transform .4s .16s;
+}
+.proceso-step.active p { opacity: 1; transform: translateY(0); }
+
+@media (max-width: 768px) {
+  .proceso-steps { grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .proceso-steps::before, .proceso-line { display: none; }
+}
+@media (max-width: 480px) {
+  .proceso-steps { grid-template-columns: 1fr; }
+}
+
+/* ═══ STATS ═══ */
+.stats {
+  background: var(--navy);
+  position: relative; overflow: hidden;
+}
+.stats::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image: repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(255,255,255,.04) 39px, rgba(255,255,255,.04) 40px),
+                    repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(255,255,255,.04) 39px, rgba(255,255,255,.04) 40px);
+}
+.stats-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 3rem; position: relative; z-index: 1;
+}
+.stat-item { text-align: center; }
+.stat-number {
+  font-family: var(--font-heading);
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  color: var(--white); line-height: 1; display: block;
+  margin-bottom: .5rem;
+}
+.stat-label {
+  font-size: .75rem; letter-spacing: .15em; text-transform: uppercase;
+  color: rgba(255,255,255,.6);
+}
+.stat-icon {
+  width: 48px; height: 48px; margin: 0 auto 1rem;
+  background: rgba(255,255,255,.1); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+}
+
+/* ═══ TESTIMONIALS ═══ */
+.testimonials { background: var(--off-white); overflow: hidden; }
+.marquee-wrap { overflow: hidden; margin-top: 3rem; position: relative; }
+.marquee-track {
+  display: flex; gap: 2rem;
+  animation: marquee 28s linear infinite;
+  width: max-content;
+}
+.marquee-track:hover { animation-play-state: paused; }
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+.testi-card {
+  flex-shrink: 0; width: 320px;
+  background: var(--white); border-radius: var(--radius-md);
+  padding: 2rem; box-shadow: var(--shadow-sm);
+  border: 1px solid rgba(81,130,175,.1);
+}
+.testi-stars { color: var(--blue); font-size: 1rem; margin-bottom: 1rem; letter-spacing: .15em; }
+.testi-card blockquote {
+  font-size: .9rem; line-height: 1.65; color: var(--text-mid);
+  font-style: italic; margin-bottom: 1.25rem;
+}
+.testi-author { display: flex; align-items: center; gap: .75rem; }
+.testi-avatar {
+  width: 40px; height: 40px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--blue), var(--navy));
+  display: flex; align-items: center; justify-content: center;
+  font-size: .85rem; font-weight: 700; color: white; flex-shrink: 0;
+}
+.testi-author-info strong { display: block; font-size: .85rem; color: var(--navy); }
+.testi-author-info span { font-size: .75rem; color: var(--text-mid); }
+
+/* ═══ NOSOTROS ═══ */
+.nosotros { background: var(--white); }
+.nosotros-inner {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center;
+}
+@media (max-width: 768px) { .nosotros-inner { grid-template-columns: 1fr; gap: 3rem; } }
+.nosotros-visual {
+  position: relative;
+  border-radius: var(--radius-md); overflow: hidden;
+}
+.nosotros-img-placeholder {
+  height: 420px;
+  background: linear-gradient(145deg, #c5d8ed, #a8c6e0, #8ab3d4);
+  border-radius: var(--radius-md);
+  display: flex; align-items: center; justify-content: center;
+  position: relative; overflow: hidden;
+}
+.nosotros-badge {
+  position: absolute; bottom: 1.5rem; left: 1.5rem;
+  background: var(--navy); color: var(--white);
+  border-radius: var(--radius-sm); padding: 1rem 1.25rem;
+  font-family: var(--font-heading); font-size: 1.1rem;
+}
+.nosotros-badge span { display: block; font-family: var(--font-body); font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; opacity: .7; }
+.nosotros-text .section-label { margin-bottom: .5rem; }
+.nosotros-text h2 { margin-bottom: 1.25rem; }
+.nosotros-text p { font-size: .95rem; color: var(--text-mid); line-height: 1.75; margin-bottom: 1.25rem; }
+.nosotros-pills { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.5rem; }
+.pill {
+  padding: .4rem 1rem; border-radius: var(--radius-pill);
+  background: rgba(81,130,175,.1); color: var(--navy);
+  font-size: .78rem; font-weight: 600; letter-spacing: .05em;
+  border: 1px solid rgba(81,130,175,.25);
+}
+
+/* ═══ CONTACTO ═══ */
+.contacto { background: var(--bg-gingham); position: relative; }
+.contacto-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start;
+}
+@media (max-width: 768px) { .contacto-grid { grid-template-columns: 1fr; gap: 2.5rem; } }
+.contacto-info h2 { margin-bottom: 1rem; }
+.contacto-info p { color: var(--text-mid); margin-bottom: 2rem; line-height: 1.7; }
+.contact-btns { display: flex; flex-direction: column; gap: 1rem; }
+.btn-whatsapp {
+  display: inline-flex; align-items: center; gap: .75rem;
+  padding: .9rem 1.75rem; border-radius: var(--radius-pill);
+  background: #25D366; color: var(--white);
+  font-weight: 700; font-size: .9rem; letter-spacing: .04em;
+  border: none; cursor: pointer; transition: all .2s;
+  max-width: 260px;
+}
+.btn-whatsapp:hover { background: #1db954; transform: translateY(-2px); box-shadow: 0 4px 16px rgba(37,211,102,.35); }
+.btn-instagram {
+  display: inline-flex; align-items: center; gap: .75rem;
+  padding: .9rem 1.75rem; border-radius: var(--radius-pill);
+  background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045);
+  color: var(--white); font-weight: 700; font-size: .9rem;
+  border: none; cursor: pointer; transition: all .2s; max-width: 260px;
+}
+.btn-instagram:hover { opacity: .9; transform: translateY(-2px); box-shadow: 0 4px 16px rgba(131,58,180,.35); }
+.contact-form { background: var(--white); border-radius: var(--radius-md); padding: 2.5rem; box-shadow: var(--shadow-sm); }
+.contact-form h3 { font-size: 1.3rem; color: var(--navy); margin-bottom: 1.75rem; }
+.form-field { margin-bottom: 1.25rem; }
+.form-field label {
+  display: block; font-size: .72rem; font-weight: 600;
+  letter-spacing: .1em; text-transform: uppercase;
+  color: var(--steel); margin-bottom: .4rem;
+}
+.form-field input, .form-field textarea {
+  width: 100%; padding: .7rem 1rem;
+  border: 1.5px solid var(--gray-light); border-radius: var(--radius-sm);
+  font-family: var(--font-body); font-size: .9rem; color: var(--text-dark);
+  background: var(--off-white); outline: none;
+  transition: border-color .2s, background .2s;
+}
+.form-field input:focus, .form-field textarea:focus {
+  border-color: var(--blue); background: var(--white);
+}
+.form-field textarea { resize: vertical; min-height: 100px; }
+.btn-submit {
+  width: 100%; padding: .9rem; border-radius: var(--radius-pill);
+  background: var(--navy); color: var(--white);
+  font-weight: 700; font-size: .9rem; letter-spacing: .06em;
+  border: none; cursor: pointer; transition: all .2s;
+}
+.btn-submit:hover { background: var(--blue); transform: translateY(-2px); box-shadow: var(--shadow-md); }
+
+/* ═══ FOOTER ═══ */
+footer {
+  background: var(--navy); color: rgba(255,255,255,.75);
+  padding: 4rem 0 2rem;
+}
+.footer-top {
+  display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 3rem;
+  padding-bottom: 3rem; border-bottom: 1px solid rgba(255,255,255,.1);
+}
+@media (max-width: 768px) { .footer-top { grid-template-columns: 1fr; gap: 2rem; } }
+.footer-brand img { height: 56px; margin-bottom: 1rem; }
+.footer-brand p { font-size: .85rem; line-height: 1.7; max-width: 260px; }
+.footer-col h4 {
+  font-size: .7rem; letter-spacing: .18em; text-transform: uppercase;
+  color: var(--white); margin-bottom: 1rem; font-family: var(--font-body); font-weight: 700;
+}
+.footer-col a {
+  display: block; font-size: .85rem; margin-bottom: .6rem;
+  color: rgba(255,255,255,.6); transition: color .2s;
+}
+.footer-col a:hover { color: var(--white); }
+.footer-bottom {
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 1rem;
+  padding-top: 2rem;
+  font-size: .75rem; color: rgba(255,255,255,.4);
+}
+.footer-tagline {
+  font-family: var(--font-body); font-size: .65rem;
+  letter-spacing: .22em; text-transform: uppercase;
+  color: rgba(255,255,255,.5);
+}
+
+/* ═══ DIVIDER WAVE ═══ */
+.wave-divider { line-height: 0; }
+.wave-divider svg { display: block; width: 100%; }
+
+/* ═══ PANELA CAROUSEL ═══ */
+.panela-carousel { position:relative; width:100%; height:280px; display:block; }
+.panela-slide {
+  position:absolute; inset:0;
+  width:100%; height:100%;
+  object-fit:contain; object-position:center;
+  background:#d8e8f2;
+  opacity:0; transition:opacity .6s ease;
+}
+.panela-slide.active { opacity:1; position:relative; }
+.panela-dots {
+  position:absolute; bottom:.85rem; left:50%; transform:translateX(-50%);
+  display:flex; gap:.4rem; z-index:3;
+}
+.pdot {
+  width:8px; height:8px; border-radius:50%;
+  background:rgba(255,255,255,.5); border:none; cursor:pointer;
+  transition:background .2s, transform .2s; padding:0;
+}
+.pdot.active { background:var(--white); transform:scale(1.3); }
+
+/* ═══ BACK TO TOP ═══ */
+.back-top {
+  position: fixed; bottom: 2rem; right: 2rem; z-index: 500;
+  width: 44px; height: 44px; border-radius: 50%;
+  background: var(--blue); color: var(--white);
+  border: none; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: var(--shadow-md);
+  opacity: 0; transform: translateY(16px);
+  transition: opacity .3s, transform .3s;
+  pointer-events: none;
+}
+.back-top.visible { opacity: 1; transform: translateY(0); pointer-events: all; }
+.back-top:hover { background: var(--navy); }
+</style>
+</head>
+<body>
+
+<!-- ═══ MOBILE MENU ═══ -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-menu-close" id="mobileClose" aria-label="Cerrar menú">✕</button>
+  <a href="#productos" onclick="closeMobileMenu()">Productos</a>
+  <a href="#proceso" onclick="closeMobileMenu()">Proceso</a>
+  <a href="#nosotros" onclick="closeMobileMenu()">Nosotros</a>
+  <a href="#contacto" onclick="closeMobileMenu()">Contacto</a>
+</div>
+
+<!-- ═══ NAVBAR ═══ -->
+<nav class="navbar" id="navbar">
+  <div class="nav-logo">
+    <div class="logo-crop-wrap" id="navLogoCrop" style="width:44px;height:44px">
+      <img src="logo_web.jpg" alt="Arias Correa" id="navLogo">
+    </div>
+  </div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#productos" class="nav-link">Productos</a></li>
+    <li><a href="#proceso" class="nav-link">Proceso</a></li>
+    <li><a href="#nosotros" class="nav-link">Nosotros</a></li>
+    <li><a href="#contacto" class="btn-nav">Contáctanos</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Menú">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero" id="home">
+  <!-- Floating drops -->
+  <div class="hero-drops" aria-hidden="true">
+    <svg class="drop" style="top:15%;left:8%;width:40px" viewBox="0 0 30 40"><path d="M15 2 Q28 18 15 38 Q2 18 15 2Z"/></svg>
+    <svg class="drop" style="top:65%;left:5%;width:24px;animation-delay:.8s" viewBox="0 0 20 28"><path d="M10 2Q18 12 10 26Q2 12 10 2Z"/></svg>
+    <svg class="drop" style="top:20%;right:7%;width:32px;animation-delay:1.6s" viewBox="0 0 25 34"><path d="M12.5 2Q23 14 12.5 32Q2 14 12.5 2Z"/></svg>
+    <svg class="drop" style="top:70%;right:10%;width:20px;animation-delay:2.2s" viewBox="0 0 20 28"><path d="M10 2Q18 12 10 26Q2 12 10 2Z"/></svg>
+  </div>
+
+  <div class="hero-video-wrap" id="heroVideoWrap">
+    <iframe src="https://www.youtube.com/embed/CD9NHfMbaeU?autoplay=1&mute=1&loop=1&playlist=CD9NHfMbaeU&controls=0&showinfo=0&rel=0&modestbranding=1&playsinline=1" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+  </div>
+  <div class="hero-overlay"></div>
+
+  <div class="hero-content">
+    <div class="hero-logo" style="width:140px;height:140px;border-radius:50%;overflow:hidden;background:rgba(255,255,255,.15);backdrop-filter:blur(4px);border:2px solid rgba(255,255,255,.35);margin:0 auto 2rem;display:flex;align-items:center;justify-content:center;">
+      <img src="logo_web.jpg" alt="Arias Correa logo" style="width:100%;height:100%;object-fit:cover;">
+    </div>
+    <p class="hero-eyebrow">Nayarit, México · Desde 1974</p>
+    <h1 class="hero-title">
+      <span class="word">Lácteos</span>&nbsp;
+      <span class="word italic-accent">hechos</span>&nbsp;
+      <span class="word">con</span>&nbsp;
+      <span class="word">alma</span>&nbsp;
+      <span class="word">artesanal.</span>
+    </h1>
+    <p class="hero-tagline">Lácteos que honran la tradición</p>
+    <div class="hero-actions">
+      <a href="#productos" class="btn-primary">Conoce nuestros productos</a>
+      <a href="#nosotros" class="btn-ghost-white">Nuestra historia</a>
+    </div>
+  </div>
+
+  <div class="hero-scroll-hint" aria-hidden="true">
+    <span>Descubre más</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</section>
+
+<!-- ═══ PROPUESTA DE VALOR ═══ -->
+<section class="valor section-pad bg-gingham" id="valor">
+  <!-- floating drops -->
+  <svg class="drop" style="top:10%;right:3%;width:50px;fill:#5182AF" aria-hidden="true" viewBox="0 0 30 40"><path d="M15 2 Q28 18 15 38 Q2 18 15 2Z"/></svg>
+  <svg class="drop" style="bottom:8%;left:2%;width:34px;fill:#2D3A5F;animation-delay:1.4s" aria-hidden="true" viewBox="0 0 30 40"><path d="M15 2 Q28 18 15 38 Q2 18 15 2Z"/></svg>
+
+  <div class="container text-center">
+    <p class="section-label reveal">Lo que nos hace únicos</p>
+    <h2 class="section-title reveal reveal-delay-1">Calidad que se siente <span class="italic-accent">en cada bocado</span></h2>
+    <p class="section-sub reveal reveal-delay-2">Trabajamos con dedicación para que cada producto llegue a tu mesa con el sabor auténtico de Nayarit.</p>
+
+    <div class="valor-grid">
+      <div class="valor-card reveal reveal-delay-1">
+        <div class="valor-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#2D3A5F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
+          </svg>
+        </div>
+        <h3>100% Leche de vaca</h3>
+        <p>Sin mezclas ni sustitutos. Usamos exclusivamente leche fresca de vaca para garantizar sabor y nutrientes naturales.</p>
+      </div>
+      <div class="valor-card reveal reveal-delay-2">
+        <div class="valor-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#2D3A5F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/>
+          </svg>
+        </div>
+        <h3>Elaboración artesanal</h3>
+        <p>Cada pieza se trabaja a mano siguiendo métodos tradicionales heredados por más de 50 años de experiencia familiar.</p>
+      </div>
+      <div class="valor-card reveal reveal-delay-3">
+        <div class="valor-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#2D3A5F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 010 20M12 2a15.3 15.3 0 000 20"/>
+          </svg>
+        </div>
+        <h3>Hecho en Nayarit</h3>
+        <p>Orgullosamente nayarita. Apoyamos la economía local y llevamos el sabor regional a tu mesa con envíos a domicilio.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ WAVE ═══ -->
+<div class="wave-divider" style="background:#f7f9fc">
+  <svg viewBox="0 0 1440 48" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+    <path d="M0 48L60 42.7C120 37.3 240 26.7 360 21.3C480 16 600 16 720 21.3C840 26.7 960 37.3 1080 42.7C1200 48 1320 48 1380 48L1440 48V0H1380C1320 0 1200 0 1080 0C960 0 840 0 720 0C600 0 480 0 360 0C240 0 120 0 60 0H0V48Z" fill="#f0f4f0" style="fill:#e8f0f7"/>
+  </svg>
+</div>
+
+<!-- ═══ PRODUCTOS ═══ -->
+<section class="products section-pad" id="productos">
+  <div class="container">
+    <div class="text-center">
+      <p class="section-label reveal">Nuestros productos</p>
+      <h2 class="section-title reveal reveal-delay-1">Tradición en cada <span class="italic-accent">presentación</span></h2>
+      <p class="section-sub reveal reveal-delay-2">Seleccionados, elaborados y entregados con el cuidado que merece tu familia.</p>
+    </div>
+
+    <div class="products-grid">
+      <!-- Jocoque -->
+      <div class="product-card reveal reveal-left">
+        <div class="product-image jocoque" style="padding:0;overflow:hidden">
+          <span class="product-tag">Bestseller</span>
+          <img src="jocoque_untable_promo.jpg" alt="Jocoque Untable Arias Correa" style="width:100%;height:100%;object-fit:cover;display:block">
+        </div>
+        <div class="product-body">
+          <h3>Jocoque Untable</h3>
+          <p>Textura suave y cremosa, sabor fresco y ligeramente ácido. Perfecto para botanear con tostadas, galletas saladas o vegetales frescos. 100% natural, sin conservadores.</p>
+          <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.5rem">
+            <span class="pill">100% Natural</span>
+            <span class="pill">Sin conservadores</span>
+            <span class="pill">Refrigerado</span>
+          </div>
+          <a href="#contacto" class="btn-product">Pedir ahora →</a>
+        </div>
+      </div>
+
+      <!-- Panela -->
+      <div class="product-card reveal reveal-right">
+        <div class="product-image panela" style="padding:0;overflow:hidden;position:relative">
+          <span class="product-tag">Gourmet</span>
+          <!-- Carrusel de sabores -->
+          <div class="panela-carousel" id="panelaCarousel">
+            <img src="panela_jalapeño.jpg"  alt="Panela Jalapeño"  class="panela-slide active">
+            <img src="panela_chipotle.jpg"  alt="Panela Chipotle"  class="panela-slide">
+            <img src="panela_ajonjoli.jpg"  alt="Panela Ajonjolí"  class="panela-slide">
+            <img src="panela_nuez.jpg"      alt="Panela Nuez"      class="panela-slide">
+          </div>
+          <div class="panela-dots" id="panelaDots">
+            <button class="pdot active" data-i="0"></button>
+            <button class="pdot" data-i="1"></button>
+            <button class="pdot" data-i="2"></button>
+            <button class="pdot" data-i="3"></button>
+          </div>
+        </div>
+        <div class="product-body">
+          <h3>Panela Botanera Gourmet</h3>
+          <p>Queso panela artesanal con mezcla de chiles, especias y hierbas selectas. Una explosión de sabor nayarita para tus reuniones, tablas de quesos y antojitos.</p>
+          <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.5rem">
+            <span class="pill">Gourmet</span>
+            <span class="pill">Hecho en Nayarit</span>
+            <span class="pill">Artesanal</span>
+          </div>
+          <a href="#contacto" class="btn-product">Pedir ahora →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PROCESO ═══ -->
+<section class="proceso section-pad bg-gingham" id="proceso">
+  <div class="container">
+    <div class="text-center">
+      <p class="section-label reveal">Del campo a tu mesa</p>
+      <h2 class="section-title reveal reveal-delay-1">Nuestro proceso <span class="italic-accent">artesanal</span></h2>
+      <p class="section-sub reveal reveal-delay-2">Cada paso es ejecutado con cuidado para que recibas un producto fresco, seguro y delicioso.</p>
+    </div>
+
+    <div class="proceso-steps" id="procesoSteps">
+      <div class="proceso-line" id="procesoLine"></div>
+      <div class="proceso-step" data-step="0">
+        <div class="proceso-dot">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5B708E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+        </div>
+        <p class="proceso-num">Paso 01</p>
+        <h4>Ordeña 100% natural</h4>
+        <p>Leche fresca de nuestras vacas, sin hormonas ni aditivos. Recolectada diariamente en condiciones higiénicas.</p>
+      </div>
+      <div class="proceso-step" data-step="1">
+        <div class="proceso-dot">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5B708E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+        </div>
+        <p class="proceso-num">Paso 02</p>
+        <h4>Proceso artesanal</h4>
+        <p>Elaboración a mano con técnicas familiares de más de 50 años. Sin atajos, sin industrialización.</p>
+      </div>
+      <div class="proceso-step" data-step="2">
+        <div class="proceso-dot">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5B708E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        </div>
+        <p class="proceso-num">Paso 03</p>
+        <h4>Control de calidad</h4>
+        <p>Verificación de textura, sabor y frescura antes de empacar. Solo lo mejor sale de nuestra quesería.</p>
+      </div>
+      <div class="proceso-step" data-step="3">
+        <div class="proceso-dot">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5B708E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4l3 5v3h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+        </div>
+        <p class="proceso-num">Paso 04</p>
+        <h4>Listo para ti</h4>
+        <p>Empaque fresco y envío a domicilio dentro de Nayarit. Del productor directo a tu mesa.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ STATS ═══ -->
+<section class="stats section-pad" id="stats">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-item reveal">
+        <div class="stat-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        </div>
+        <span class="stat-number" data-target="1974" data-prefix="Desde ">Desde 1974</span>
+        <span class="stat-label">Año de fundación</span>
+      </div>
+      <div class="stat-item reveal reveal-delay-1">
+        <div class="stat-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <span class="stat-number" data-target="50" data-suffix="+" data-prefix="+">+50</span>
+        <span class="stat-label">Años de tradición</span>
+      </div>
+      <div class="stat-item reveal reveal-delay-2">
+        <div class="stat-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+        </div>
+        <span class="stat-number">100%</span>
+        <span class="stat-label">Natural · Sin conservadores</span>
+      </div>
+      <div class="stat-item reveal reveal-delay-3">
+        <div class="stat-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4l3 5v3h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+        </div>
+        <span class="stat-number">🚚</span>
+        <span class="stat-label">Envíos a domicilio</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ NOSOTROS ═══ -->
+<section class="nosotros section-pad" id="nosotros">
+  <div class="container">
+    <div class="nosotros-inner">
+      <div class="nosotros-visual reveal reveal-left">
+        <div class="nosotros-img-placeholder" style="padding:0;overflow:hidden;border-radius:var(--radius-md)">
+          <iframe src="https://www.youtube.com/embed/CD9NHfMbaeU?autoplay=1&mute=1&loop=1&playlist=CD9NHfMbaeU&controls=0&rel=0&modestbranding=1&playsinline=1" allow="autoplay; encrypted-media" allowfullscreen style="width:100%;height:100%;min-height:280px;border:none;display:block;border-radius:var(--radius-md)"></iframe>
+        </div>
+        <div class="nosotros-badge">
+          Fundados en 1974
+          <span>Nayarit, México</span>
+        </div>
+      </div>
+      <div class="nosotros-text">
+        <p class="section-label reveal">Nuestra historia</p>
+        <h2 class="section-title reveal reveal-delay-1">Una familia,<br><span class="italic-accent">una tradición</span></h2>
+        <p class="reveal reveal-delay-2">Desde 1974, la familia Arias Correa lleva en sus manos el arte de elaborar lácteos artesanales en el corazón de Nayarit. Lo que comenzó como una pequeña quesería familiar se ha convertido en un referente de calidad y autenticidad regional.</p>
+        <p class="reveal reveal-delay-3">Cada producto que elaboramos lleva el compromiso de usar exclusivamente leche 100% de vaca, trabajada con técnicas tradicionales que preservan el sabor genuino que nos ha identificado por más de cinco décadas.</p>
+        <div class="nosotros-pills reveal reveal-delay-4">
+          <span class="pill">Empresa familiar</span>
+          <span class="pill">Nayarit, México</span>
+          <span class="pill">50+ años</span>
+          <span class="pill">Receta original</span>
+          <span class="pill">Producto local</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TESTIMONIALS ═══ -->
+<section class="testimonials section-pad-sm" id="testimonios">
+  <div class="container text-center">
+    <p class="section-label reveal">Lo que dicen nuestros clientes</p>
+    <h2 class="section-title reveal reveal-delay-1">Sabor que <span class="italic-accent">enamora</span></h2>
+  </div>
+  <div class="marquee-wrap" aria-label="Testimonios de clientes">
+    <div class="marquee-track" id="marqueeTrack">
+      <!-- set 1 -->
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <blockquote>"El jocoque es increíble, cremoso y fresco. Lo uso para todo: dips, salsas, untado en tostadas. Ya no compro ninguna otra marca."</blockquote>
+        <div class="testi-author"><div class="testi-avatar">MR</div><div class="testi-author-info"><strong>María R.</strong><span>Tepic, Nayarit</span></div></div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <blockquote>"La panela botanera es una maravilla para las reuniones. Mis invitados siempre preguntan dónde la consigo. ¡Sabe diferente, sabe a Nayarit!"</blockquote>
+        <div class="testi-author"><div class="testi-avatar">JL</div><div class="testi-author-info"><strong>Jorge L.</strong><span>Guadalajara, Jalisco</span></div></div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <blockquote>"Llevo años siendo cliente. La calidad es constante y el sabor te recuerda a la comida de casa. El envío siempre llega fresco y a tiempo."</blockquote>
+        <div class="testi-author"><div class="testi-avatar">AS</div><div class="testi-author-info"><strong>Ana S.</strong><span>Bahía de Banderas</span></div></div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <blockquote>"Producto artesanal de verdad. Se nota la diferencia desde que lo abres. Recomiendo el jocoque untable sin dudar, es adictivo."</blockquote>
+        <div class="testi-author"><div class="testi-avatar">CP</div><div class="testi-author-info"><strong>Carlos P.</strong><span>Puerto Vallarta</span></div></div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <blockquote>"Mi familia tiene décadas consumiendo Arias Correa. Mis hijos ya preguntan por el 'queso de la vaquita'. Tradición que se hereda."</blockquote>
+        <div class="testi-author"><div class="testi-avatar">LM</div><div class="testi-author-info"><strong>Laura M.</strong><span>Compostela, Nayarit</span></div></div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <blockquote>"Tengo un restaurante de comida regional y solo usamos Arias Correa. La calidad artesanal se nota en cada platillo y mis clientes lo aprecian."</blockquote>
+        <div class="testi-author"><div class="testi-avatar">FG</div><div class="testi-author-info"><strong>Fernando G.</strong><span>Chef · Tepic</span></div></div>
+      </div>
+      <!-- Duplicate set for seamless loop -->
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <blockquote>"El jocoque es increíble, cremoso y fresco. Lo uso para todo: dips, salsas, untado en tostadas. Ya no compro ninguna otra marca."</blockquote>
+        <div class="testi-author"><div class="testi-avatar">MR</div><div class="testi-author-info"><strong>María R.</strong><span>Tepic, Nayarit</span></div></div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <blockquote>"La panela botanera es una maravilla para las reuniones. Mis invitados siempre preguntan dónde la consigo. ¡Sabe diferente, sabe a Nayarit!"</blockquote>
+        <div class="testi-author"><div class="testi-avatar">JL</div><div class="testi-author-info"><strong>Jorge L.</strong><span>Guadalajara, Jalisco</span></div></div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <blockquote>"Llevo años siendo cliente. La calidad es constante y el sabor te recuerda a la comida de casa. El envío siempre llega fresco y a tiempo."</blockquote>
+        <div class="testi-author"><div class="testi-avatar">AS</div><div class="testi-author-info"><strong>Ana S.</strong><span>Bahía de Banderas</span></div></div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <blockquote>"Producto artesanal de verdad. Se nota la diferencia desde que lo abres. Recomiendo el jocoque untable sin dudar, es adictivo."</blockquote>
+        <div class="testi-author"><div class="testi-avatar">CP</div><div class="testi-author-info"><strong>Carlos P.</strong><span>Puerto Vallarta</span></div></div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <blockquote>"Mi familia tiene décadas consumiendo Arias Correa. Mis hijos ya preguntan por el 'queso de la vaquita'. Tradición que se hereda."</blockquote>
+        <div class="testi-author"><div class="testi-avatar">LM</div><div class="testi-author-info"><strong>Laura M.</strong><span>Compostela, Nayarit</span></div></div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <blockquote>"Tengo un restaurante de comida regional y solo usamos Arias Correa. La calidad artesanal se nota en cada platillo y mis clientes lo aprecian."</blockquote>
+        <div class="testi-author"><div class="testi-avatar">FG</div><div class="testi-author-info"><strong>Fernando G.</strong><span>Chef · Tepic</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CONTACTO ═══ -->
+<section class="contacto section-pad bg-gingham" id="contacto">
+  <div class="container">
+    <div class="contacto-grid">
+      <div class="contacto-info">
+        <p class="section-label reveal">Estamos para servirte</p>
+        <h2 class="reveal reveal-delay-1">¿Dónde<br><span class="italic-accent">encontrarnos?</span></h2>
+        <p class="reveal reveal-delay-2">Realizamos envíos a domicilio dentro de Nayarit. Escríbenos por WhatsApp para hacer tu pedido o síguenos en Instagram para ver nuestras novedades.</p>
+        <div class="contact-btns reveal reveal-delay-3">
+          <a href="https://wa.me/523111637551?text=Hola%2C%20me%20interesa%20pedir%20productos%20Arias%20Correa" target="_blank" rel="noopener" class="btn-whatsapp">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+            Pedir por WhatsApp
+          </a>
+          <a href="https://www.instagram.com/lacteosariascorrea" target="_blank" rel="noopener" class="btn-instagram">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+            Seguir en Instagram
+          </a>
+        </div>
+        <div class="reveal reveal-delay-4" style="margin-top:2rem">
+          <p class="label" style="margin-bottom:.5rem">Zona de entrega</p>
+          <p style="font-size:.9rem;color:var(--text-mid)">Nayarit y área metropolitana de Tepic · Puerto Vallarta · Bahía de Banderas</p>
+        </div>
+      </div>
+
+      <div class="contact-form reveal reveal-right">
+        <h3>Envíanos un mensaje</h3>
+        <form id="contactForm" name="contacto" data-netlify="true" data-netlify-honeypot="bot-field" onsubmit="handleForm(event)">
+          <input type="hidden" name="form-name" value="contacto">
+          <input type="hidden" name="bot-field" style="display:none">
+          <div class="form-field">
+            <label for="nombre">Nombre completo</label>
+            <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" required>
+          </div>
+          <div class="form-field">
+            <label for="telefono">Teléfono / WhatsApp</label>
+            <input type="tel" id="telefono" name="telefono" placeholder="311 000 0000" required>
+          </div>
+          <div class="form-field">
+            <label for="producto">Producto de interés</label>
+            <input type="text" id="producto" name="producto" placeholder="Jocoque Untable, Panela Botanera...">
+          </div>
+          <div class="form-field">
+            <label for="mensaje">Mensaje</label>
+            <textarea id="mensaje" name="mensaje" placeholder="¿En qué te podemos ayudar?"></textarea>
+          </div>
+          <button type="submit" class="btn-submit" id="submitBtn">Enviar mensaje →</button>
+        </form>
+        <p id="formSuccess" style="display:none;margin-top:1rem;padding:1.25rem;background:rgba(81,130,175,.1);border-radius:8px;color:#2D3A5F;font-weight:600;font-size:.9rem;border-left:4px solid #5182AF">
+          ✅ ¡Mensaje enviado! Te contactaremos pronto.
+        </p>
+        <p id="formError" style="display:none;margin-top:1rem;padding:1.25rem;background:rgba(200,50,50,.08);border-radius:8px;color:#c0392b;font-size:.9rem;border-left:4px solid #c0392b">
+          ❌ Ocurrió un error. Por favor escríbenos directamente por WhatsApp.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src="logo_web.jpg" alt="Lácteos Arias Correa" onerror="this.style.display='none'">
+        <p>Lácteos artesanales elaborados con leche 100% de vaca, siguiendo recetas familiares desde 1974 en Nayarit, México.</p>
+        <div style="margin-top:1.25rem;display:flex;gap:.75rem">
+          <a href="https://www.instagram.com/lacteosariascorrea" target="_blank" rel="noopener" aria-label="Instagram" style="display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.1);transition:background .2s" onmouseover="this.style.background='rgba(255,255,255,.2)'" onmouseout="this.style.background='rgba(255,255,255,.1)'">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          </a>
+          <a href="https://wa.me/523111637551" target="_blank" rel="noopener" aria-label="WhatsApp" style="display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.1);transition:background .2s" onmouseover="this.style.background='rgba(255,255,255,.2)'" onmouseout="this.style.background='rgba(255,255,255,.1)'">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Productos</h4>
+        <a href="#productos">Jocoque Untable</a>
+        <a href="#productos">Panela Botanera Gourmet</a>
+        <a href="#contacto">Hacer un pedido</a>
+      </div>
+      <div class="footer-col">
+        <h4>Empresa</h4>
+        <a href="#nosotros">Nuestra historia</a>
+        <a href="#proceso">Proceso artesanal</a>
+        <a href="#contacto">Contacto</a>
+        <a href="#contacto">Envíos a domicilio</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2024 Lácteos Arias Correa. Todos los derechos reservados.</span>
+      <span class="footer-tagline">LÁCTEOS QUE HONRAN LA TRADICIÓN</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══ BACK TO TOP ═══ -->
+<button class="back-top" id="backTop" aria-label="Volver arriba">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+</button>
+
+<script>
+// ─── Navbar scroll behavior ───
+const navbar = document.getElementById('navbar');
+const navLogo = document.getElementById('navLogo');
+const navLogoCrop = document.getElementById('navLogoCrop');
+const backTop = document.getElementById('backTop');
+const navLinks = document.querySelectorAll('.nav-link');
+
+window.addEventListener('scroll', () => {
+  const y = window.scrollY;
+
+  // Navbar
+  if (y > 60) {
+    navbar.classList.add('scrolled');
+    if (navLogo) navLogo.src = 'logo_web.jpg';
+    if (navLogoCrop) { navLogoCrop.style.width='36px'; navLogoCrop.style.height='36px'; navLogoCrop.classList.add('sm'); }
+  } else {
+    navbar.classList.remove('scrolled');
+    if (navLogo) navLogo.src = 'logo_web.jpg';
+    if (navLogoCrop) { navLogoCrop.style.width='44px'; navLogoCrop.style.height='44px'; navLogoCrop.classList.remove('sm'); }
+  }
+
+  // Back to top
+  backTop.classList.toggle('visible', y > 400);
+
+  // Active nav link
+  const sections = ['home','productos','proceso','nosotros','contacto'];
+  let current = '';
+  sections.forEach(id => {
+    const el = document.getElementById(id);
+    if (el && window.scrollY >= el.offsetTop - 120) current = id;
+  });
+  navLinks.forEach(a => {
+    a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+  });
+
+  // Parallax hero video
+  const wrap = document.getElementById('heroVideoWrap');
+  if (wrap && y < window.innerHeight) {
+    wrap.style.transform = `scale(${1 + y * 0.00008}) translateY(${y * 0.15}px)`;
+  }
+});
+
+// ─── Hamburger & Mobile Menu ───
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobileMenu');
+const mobileClose = document.getElementById('mobileClose');
+
+hamburger.addEventListener('click', () => {
+  hamburger.classList.toggle('open');
+  mobileMenu.classList.toggle('open');
+  document.body.style.overflow = mobileMenu.classList.contains('open') ? 'hidden' : '';
+});
+mobileClose.addEventListener('click', closeMobileMenu);
+function closeMobileMenu() {
+  hamburger.classList.remove('open');
+  mobileMenu.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// ─── Back to top ───
+backTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+// ─── IntersectionObserver for reveal animations ───
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.15 });
+
+document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => {
+  revealObserver.observe(el);
+});
+
+// ─── Process timeline animation ───
+const procesoObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const steps = entry.target.querySelectorAll('.proceso-step');
+      const line = document.getElementById('procesoLine');
+
+      steps.forEach((step, i) => {
+        setTimeout(() => {
+          step.classList.add('active');
+        }, i * 300);
+      });
+
+      if (line) {
+        setTimeout(() => line.classList.add('drawn'), 200);
+      }
+
+      procesoObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.3 });
+
+const procesoEl = document.getElementById('procesoSteps');
+if (procesoEl) procesoObserver.observe(procesoEl);
+
+// ─── Count-up stats ───
+function animateCount(el, target, prefix, suffix, duration = 1800) {
+  const start = Date.now();
+  const startVal = target > 100 ? target - 80 : 0;
+  const range = target - startVal;
+  const tick = () => {
+    const elapsed = Date.now() - start;
+    const progress = Math.min(elapsed / duration, 1);
+    const ease = 1 - Math.pow(1 - progress, 3);
+    const val = Math.floor(startVal + range * ease);
+    el.textContent = (prefix || '') + val + (suffix || '');
+    if (progress < 1) requestAnimationFrame(tick);
+    else el.textContent = (prefix || '') + target + (suffix || '');
+  };
+  tick();
+}
+
+const statsObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.querySelectorAll('.stat-number[data-target]').forEach(el => {
+        const target = parseInt(el.dataset.target);
+        const prefix = el.dataset.prefix || '';
+        const suffix = el.dataset.suffix || '';
+        animateCount(el, target, prefix, suffix);
+      });
+      statsObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.4 });
+
+const statsEl = document.getElementById('stats');
+if (statsEl) statsObserver.observe(statsEl);
+
+// ─── Contact form → Netlify Forms ───
+function handleForm(e) {
+  e.preventDefault();
+  const form = e.target;
+  const btn  = document.getElementById('submitBtn');
+  btn.textContent = 'Enviando...';
+  btn.disabled = true;
+
+  const data = new FormData(form);
+
+  fetch('/', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams(data).toString()
+  })
+  .then(() => {
+    form.style.display = 'none';
+    document.getElementById('formSuccess').style.display = 'block';
+  })
+  .catch(() => {
+    btn.textContent = 'Enviar mensaje →';
+    btn.disabled = false;
+    document.getElementById('formError').style.display = 'block';
+  });
+}
+
+// ─── Panela Carousel ───
+(function() {
+  const slides = document.querySelectorAll('.panela-slide');
+  const dots   = document.querySelectorAll('.pdot');
+  if (!slides.length) return;
+  let current = 0;
+
+  function goTo(i) {
+    slides[current].classList.remove('active');
+    dots[current].classList.remove('active');
+    current = i;
+    slides[current].classList.add('active');
+    dots[current].classList.add('active');
+  }
+
+  dots.forEach(d => d.addEventListener('click', () => goTo(+d.dataset.i)));
+  setInterval(() => goTo((current + 1) % slides.length), 3000);
+})();
+
+// ─── Smooth anchor scroll ───
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+</script>
+</body>
+</html>
