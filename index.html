@@ -1088,9 +1088,11 @@ footer {
 
       <div class="contact-form reveal reveal-right">
         <h3>Envíanos un mensaje</h3>
-        <form id="contactForm" name="contacto" data-netlify="true" data-netlify-honeypot="bot-field" onsubmit="handleForm(event)">
-          <input type="hidden" name="form-name" value="contacto">
-          <input type="hidden" name="bot-field" style="display:none">
+        <form id="contactForm" action="https://formsubmit.co/lacteosariascorrea@gmail.com" method="POST" onsubmit="handleForm(event)">
+          <input type="hidden" name="_subject" value="Nuevo mensaje desde el sitio web - Lácteos Arias Correa">
+          <input type="hidden" name="_captcha" value="false">
+          <input type="hidden" name="_next" value="https://lacteosariascorrea-gif.github.io/lacteos-arias-correa/">
+          <input type="text" name="_honey" style="display:none">
           <div class="form-field">
             <label for="nombre">Nombre completo</label>
             <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" required>
@@ -1298,30 +1300,11 @@ const statsObserver = new IntersectionObserver((entries) => {
 const statsEl = document.getElementById('stats');
 if (statsEl) statsObserver.observe(statsEl);
 
-// ─── Contact form → Netlify Forms ───
+// ─── Contact form → Formsubmit.co ───
 function handleForm(e) {
-  e.preventDefault();
-  const form = e.target;
-  const btn  = document.getElementById('submitBtn');
+  const btn = document.getElementById('submitBtn');
   btn.textContent = 'Enviando...';
   btn.disabled = true;
-
-  const data = new FormData(form);
-
-  fetch('/', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-    body: new URLSearchParams(data).toString()
-  })
-  .then(() => {
-    form.style.display = 'none';
-    document.getElementById('formSuccess').style.display = 'block';
-  })
-  .catch(() => {
-    btn.textContent = 'Enviar mensaje →';
-    btn.disabled = false;
-    document.getElementById('formError').style.display = 'block';
-  });
 }
 
 // ─── Panela Carousel ───
