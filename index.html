@@ -383,10 +383,13 @@ h3 { font-size: 1.4rem; color: var(--navy); }
   font-size: 2rem; cursor: pointer; line-height: 1;
 }
 
+.btn-nav-mobile { display: none; }
+
 @media (max-width: 768px) {
   .nav-links { display: none; }
   .hamburger { display: flex; }
   .navbar { padding: 1rem 1.25rem; }
+  .btn-nav-mobile { display: inline-flex; margin-right: .5rem; font-size: .85rem; padding: .45rem 1rem; }
 }
 
 /* ═══ HERO ═══ */
@@ -902,6 +905,7 @@ footer {
     <li><a href="#nosotros" class="nav-link">Nosotros</a></li>
     <li><a href="#contacto" class="btn-nav">Contáctanos</a></li>
   </ul>
+  <a href="#contacto" class="btn-nav btn-nav-mobile">Contáctanos</a>
   <button class="hamburger" id="hamburger" aria-label="Menú">
     <span></span><span></span><span></span>
   </button>
